@@ -32,6 +32,12 @@ DiB = Deutsch im Blick, new-GSL = New General Services List, Q1 = new-GSL freque
 
 The figure above is a scatterplot of the completion percentages from the previous table extended to all languages. (This data in table form is in the subsequent section.) There is a strong relationship between the two completion percentages. We presume there is a high overlap between the two lists analyzed that is the primary cause of this strong relationship.
 
+### Translation completion by language and frequency category in New General Services List (n=2499) - Top 81 languages
+
+The figure below shows the translation completion percentage by frequency quartile for the first 81 languages. Figures for the remaining languages are in files in the [output/translations](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations) directory.
+
+![A 9-row by 9-column panel plot of bar graphs where each panel is a language.](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/tr_comp_by_freq_cat_1.png)
+
 ### Translation completion by language (any completed on matching part of speech) in New General Services List (n=2499) and translation completion by language (all matching or partially-matching senses completed) from Deutsch im Blick core vocabulary (n=2204)
 
 The table is ordered by descending new-GSL completion rate.
