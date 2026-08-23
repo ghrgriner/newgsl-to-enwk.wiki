@@ -10,7 +10,7 @@ Consider the following:
 
 * Wiktionary has readily available statistics for non-English languages (L2) -> English direction at [Wiktionary:Statistics](https://en.wiktionary.org/wiki/Wiktionary:Statistics). However, there appears to be no such statistics reported regularly for English -> L2.
 
-* Total counts of 'English -> L2' are moderately useful, but what may be more useful is assessing translation completeness for high-frequency English lemmas (limited to their high-frequency senses).
+* Total counts of 'English -> L2' are moderately useful, but what may be more important is assessing translation completeness for high-frequency English lemmas (limited to their high-frequency senses).
 
 * Frequency word lists are (obviously) sources of high frequency words. However, these lists include inflections. Inflections aren't hard to exclude, at least for words whose only form is an inflection, but one or more senses will still have to be selected for words with many senses, and some high-frequency words have many senses. 
 
