@@ -1,0 +1,25 @@
+Readers who are not familiar with how Wiktionary and its pages are organized should read the [Wiktionary Background](Wiktionary-Background) page.
+
+# Vocabulary Source 1: New General Services List (Brezina and Gablasova)
+
+The first vocabulary list used was the New General Services List (new-GSL) (Brezina and Gablasova, 2013). This is a list of words along with word classes (which we refer to as parts of speech) and a frequency rank (among the words in the list). However, senses for the words are not provided. We mapped each word to the Wiktionary page that should have the translations. That is, we first checked the page for the word as given in the new-GSL and checked the matching part of speech section (see 'Output File Structure' for details [link TBD]). If the translation table existed in the section with translations, we used it. If not, we checked to see if the page was a spelling variant or plural form or had a translation table that referred the user to a synonym and if so, we used that page instead.
+
+Our aim was to create a file that was one record per new-GSL word and part of speech. This gives a slightly larger list than the original new-GSL since the new-GSL sometimes has multiple part of speeches of the same line for a word. However, for a small number of new-GSL + part-of-speech combinations we have multiple lines in our file per combination because different senses in the translation table referred to different translation table pages.
+
+# Vocabulary Source 2: Deutsch im Blick and Grimm Grammar (first-year German textbook and grammar)
+
+The second vocabulary list used was the English translations used for the open-source first-year German textbook Deutsch im Blick and its companion grammar Grimm Grammar. This list contained both words and phrases. For each list entry, we selected one or a few senses from Wiktionary. These senses were often uniquely defined or at least restricted by the German translation and/or the context in which the word was presented. For example, the word 'blue' is presented in Chapter 1 in a section titled 'The colors' so we chose the sense for the color and not the sense meaning, for example, 'sad'. The German translation is also used in this example, as the lack of article or capitalization makes it clear that the adjective should be matched as opposed to the noun. For words were there was not a clearly matching sense, we selected what we felt would be most appropriate for first-year learners.
+
+In some cases, a phrase was in the vocabulary list but not in Wiktionary, but an important word from the phrase was in Wiktionary. In such cases, we marked the mapping as a partial match and assessed the presence of translations in the partial match. For example, the phrase 'do yoga' is not in Wiktionary, but 'yoga' is. Plurals were handled similarly and for reporting purposes we include them we report 'matching or partially matching' if the translation exists on the singular form. 
+
+# Languages Analyzed
+
+We selected for reporting the languages used from the translation table for 'apple' (fruit). We included all languages not entered in a hierarchical manner but excluded those languages at the second level or higher in the hierarchy if we thought the text at the start of the line would not uniquely identify the language or dialect/variant. For example, we omitted both variants of Serbo-Croatian since the cyrillic variant starts the line with the string ':* Cyrillic:', and ':* Cyrillic' is also a sub-heading for Old Church Slavonic. (TBD: this can probably be improved with a little programming, although I'm not sure there are high-frequency omissions other than the one mentioned).
+
+# Statistical Analysis
+
+For the analyzed languages in a translation table entry, we considered a translation to be completed when the text is not blank and did not contain the string 't-needed'. In particular, we considered the translation complete even when the templates 'no equivalent translation' or 'not used' were entered.
+
+For the new-GSL, we report for each language the number of list entries where at least one matching  translation table entry has a translation, where the matching is by part of speech. We report the number and percentage overall  and then stratified by frequency quintile.
+
+For Deutsch im Blick, we report for each language the number of list entries where all matching or partially matching translation table entries have a translation, where the matching is by sense. We report the number and percentage overall. Frequency information was not provided with the list, so we do not stratify by frequency quintile.
