@@ -19,3 +19,7 @@
 * It would be good to be less ad-hoc in how we selected which languages to report results for.
 
 * The results were calculated using the July 2026 dump file. We have not yet assessed the best way to update the results monthly. Updating the results will be important if the purpose is to give users who want to add translations up-to-date information.
+
+* Things would be a bit cleaner to make the analysis level for the new-GSL portion the initial new-GSL entry x part of speech combination. This only differs from the performed analysis by a single observation.
+
+* For the 'preposition or conjunction' word class in new-GSL, I assigned each entry to one of the two categories. But there are some words (e.g., 'before', 'after') where both parts of speech are important. The question is: (a) leave it, (b) set both categories on some words, (c) set both categories on all words.
