@@ -1,8 +1,10 @@
 [under construction]
 
+* Translation completion varies widely by language
+
 * Within most languages, translation completeness is higher for more frequent words (TBD (?): perform statistical test)
 
-* The two lists used have complementary features. Frequency information is available for the new-GSL and not for Deutsch im Blick. The Deutsch im Blick list contains phrases, while the new-GSL is almost exclusively single words.
+* The two lists used have complementary features. Frequency information is available for the new-GSL and not for Deutsch im Blick. The Deutsch im Blick list contains phrases and proper nouns, while the new-GSL is almost exclusively single words and proper nouns are excluded.
 
 * Although frequency information is not available for the Deutsch im Blick list, we could stratify the completion percentages by the chapter the word was introduced. However, we hypothesize this will be less strongly related to translation completeness than frequency.
 
