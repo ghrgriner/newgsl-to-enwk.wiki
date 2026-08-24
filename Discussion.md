@@ -4,9 +4,13 @@
 
 * Within most languages, translation completeness is higher for more frequent words (TBD (?): perform statistical test)
 
+* We assessed translation completion for high-frequency words. We could also count overall translations and see how they compare. Similarly, could see how strongly number of L2 entries and number of total translations is related to proportion of translations completed in high-frequency words.
+
 * The two lists used have complementary features. Frequency information is available for the new-GSL and not for Deutsch im Blick. The Deutsch im Blick list contains phrases and proper nouns, while the new-GSL is almost exclusively single words and proper nouns are excluded.
 
 * Although frequency information is not available for the Deutsch im Blick list, we could stratify the completion percentages by the chapter the word was introduced. However, we hypothesize this will be less strongly related to translation completeness than frequency.
+
+* We could add completion percentages for common word categories, such as seasons, days of the week, numbers, prepositions, etc. It may be helpful that related words are often introduced in the same section in Deutsch im Blick, or we could simply create the categorizations manually.
 
 * We used definitions of translation completeness for the new-GSL and Deutsch im Blick, which precludes direct comparison of the results. In our opinion, the definition that limits consideration to selected senses is more important. We could analyze the Deutsch im Blick data using the new-GSL definition and see if the difference is small.
 
