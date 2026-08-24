@@ -14,4 +14,8 @@
 
 * We used definitions of translation completeness for the new-GSL and Deutsch im Blick, which precludes direct comparison of the results. In our opinion, the definition that limits consideration to selected senses is more important. We could analyze the Deutsch im Blick data using the new-GSL definition and see if the difference is small.
 
-* Related to the above, the 2500+ entries in the new-GSL list lead to about 12000 entries in the translation tables if we don't filter by sense. (TBD: add this to 'Results' page also). It would be therefore be useful to restrict the senses to the important senses. A potentially useful proxy for importance is the count of existing translations. Filtering by the maximum value or by values greater than some threshold is likely to select an important sense. 
+* Related to the above, the 2500+ entries in the new-GSL list lead to about 12000 entries in the translation tables if we don't filter by sense. (TBD: add this to 'Results' page also). It would be therefore be useful to restrict the senses to the important senses. A potentially useful proxy for importance is the count of existing translations. Filtering by the maximum value or by values greater than some threshold is likely to select an important sense.
+
+* It would be good to be less ad-hoc in how we selected which languages to report results for.
+
+* The results were calculated using the July 2026 dump file. We have not yet assessed the best way to update the results monthly. Updating the results will be important if the purpose is to give users who want to add translations up-to-date information.
