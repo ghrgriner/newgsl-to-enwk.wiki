@@ -7,7 +7,7 @@ we provide documentation here.
 | Subdirectory of output/ | File name | Description |
 | :----------             | :------   | :--------   |
 | deck | [newgsl_deck.txt](#decknewgsl_decktxt) | Words from the New General Serivces List (new-GSL) (Brezina and Gablasova, 2013)  and modifications made for this analysis. Words are often separate different entries in the new-GSL for different word classes. For cases where multiple new-GSL word classes are on a single entry, we split the entry into multiple rows. |
-| intermediate | [en_all_trans.txt](#intermediateen_all_transtxt) | Translation table entries for all Wiktionary pages with English-language entries |
+| intermediate | [en_sel_wide_trans.txt](#intermediateen_sel_wide_transtxt) | Translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'wide' format for selected languages. |
 | intermediate | [tr_avail_by_note_newgsl.txt](#translationstr_avail_by_note_newgsltxt) | One record per note with Y/N indicator for each language whether a translation is available | 
 | intermediate | [tr_lang_sense_newgsl.txt](#intermediatetr_lang_sense_newgsltxt) | The same records and fields as `tr_avail_by_note_newgsl.txt` but also with translation, the line containing the `transtop` template, and a count of the number of languages with a translation. | 
 | translations | [tr_stats_newgsl.txt](#translationstr_stats_newgsltxt) | One record per language with percentage of translations completed (limited to core vocabulary) |
@@ -42,9 +42,9 @@ This file contains entries from the New General Serivces List (new-GSL) (Brezina
 
 * **newgsl_freq_rank** - Gives frequency rank provided in the new-GSL entry. For example, 'A (x, 5)' has a value of 5.
 
-# intermediate/en_all_trans.txt
+# intermediate/en_sel_wide_trans.txt
 
-This has translation table entries for all pages with English-language entries in the dump file.
+This has translation table entries for all pages with English-language entries in the dump file. Translations are provided in a 'wide' format for selected languages.
 
 * **page**: page name
 
@@ -64,15 +64,15 @@ TBD: update intro
 
 * **page** -  `newgsl_deck.page (TBD: need to add)
 
-* **enwk_part_of_speech** - `en_all_trans.enwk_part_of_speech`
+* **enwk_part_of_speech** - `en_sel_wide_trans.enwk_part_of_speech`
 
 * **tt_param1** - the first parameter of the `transtop` template (i.e., gloss for a sense) extracted
-                  from the token(s) of `en_all_trans.transtop`
+                  from the token(s) of `en_sel_wide_trans.transtop_line`
 
-* **seq_in_param1** - `en_all_trans.seq_in_param1`
+* **seq_in_param1** - `en_sel_wide_trans.seq_in_param1`
 
 * **t_[lang]** - This bullet represents about ~300 fields, one for each language. Each field is Y/N,
-                 with 'N' indicating the field in `en_all_trans.txt` is blank or contains `t-needed`
+                 with 'N' indicating the field in `en_sel_wide_trans.txt` is blank or contains `t-needed`
                  for at least one sense in `TBD_deck.enwk_def`. 'Y' otherwise.
 
 # intermediate/tr_lang_sense_newgsl.txt
@@ -92,9 +92,9 @@ The remaining variables are changed as follows:
 
 * **trans_count** - counts the number of languages with a translation for the sense. Note that here we count the presence of a translation different than elsewhere. This counts lines in the translation table that start with '* ' (TBD: change to also count indented languages), contain ':' and are not blank after the first ':' and don't contain 't-needed'.
 
-* **trans_header**: from `en_all_trans.txt`
+* **trans_header**: from `en_sel_wide_trans.txt`
 
-* **translation**: the translation field for the language from `en_all_trans.txt`
+* **translation**: the translation field for the language from `en_sel_wide_trans.txt`
 
 # translations/tr_stats_newgsl.txt
 
