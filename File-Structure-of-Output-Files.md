@@ -54,7 +54,7 @@ This has translation table entries for all pages with English-language entries i
 
 * **trans_header**: the line in the wikitext with the header of the translation table. In particular, it's any line that starts with `{{trans-top`.
 
-* **tr_enwk_[lang]**: the final 300+ fields are one per language with the data from the translation table extracted. For each line in a translation table, we search for selected strings that are (should be) used to identify each language. See src/all_languages.py for the list. The remainder of the line after the match is contained in this field. Leading / trailing whitespace is stripped and any tabs are converted to spaces.
+* **tr_enwk_[lang]**: the final 300+ fields are one per language with the data from the translation table extracted. For each line in a translation table, we search for selected strings that are (should be) used to identify each language. See `src/selected_langs.py` for the list. The remainder of the line after the match is contained in this field. Leading / trailing whitespace is stripped and any tabs are converted to spaces.
 
 # intermediate/tr_avail_by_note_newgsl.txt
 
