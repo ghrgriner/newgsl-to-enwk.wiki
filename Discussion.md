@@ -22,6 +22,6 @@
 
 * Things would be a bit cleaner to make the analysis level for the new-GSL portion the initial new-GSL entry x part of speech combination. This only differs from the performed analysis by a single observation.
 
-* For the 'preposition or conjunction' word class in new-GSL, I assigned each entry to one of the two categories. But there are some words (e.g., 'before', 'after') where both parts of speech are important. The question is: (a) leave it, (b) set both categories on some words, (c) set both categories on all words.
+* For the 'preposition or conjunction' word class in new-GSL, we assigned each entry to one of the two categories. But there are some words (e.g., 'before', 'after') where both parts of speech are important. The question is: (a) leave it, (b) set both categories on some words, (c) set both categories on all words.
 
 * Deltas from previous month would be nice to have in the table.
