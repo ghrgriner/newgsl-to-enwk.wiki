@@ -44,7 +44,7 @@ This file contains entries from the New General Serivces List (new-GSL) (Brezina
 * **newgsl_freq_rank** - Gives frequency rank provided in the new-GSL entry. For example, 'A (x, 5)' has a value of 5.
 
 # intermediate/en_long_trans.txt
-This is the translations extracted in 'long' format. That is, each language in a translation table entry is a record. (In contrast, the `en_sel_wide_trans.txt` is in 'wide' format, where the translations for different languages are different columns.)
+This contains the translations extracted in 'long' format. That is, each language in a translation table entry is a record. (In contrast, the `en_sel_wide_trans.txt` is in 'wide' format, where the translations for different languages are different columns.)
 
 * **page**: page name
 
