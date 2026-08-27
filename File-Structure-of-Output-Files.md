@@ -12,6 +12,7 @@ we provide documentation here.
 | intermediate | [tr_avail_by_note_newgsl.txt](#translationstr_avail_by_note_newgsltxt) | One record per note with Y/N indicator for each language whether a translation is available | 
 | intermediate | [tr_lang_sense_newgsl.txt](#intermediatetr_lang_sense_newgsltxt) | The same records and fields as `tr_avail_by_note_newgsl.txt` but also with translation, the line containing the `transtop` template, and a count of the number of languages with a translation. | 
 | translations | [tr_stats_newgsl.txt](#translationstr_stats_newgsltxt) | One record per language with percentage of translations completed (limited to core vocabulary) |
+| translations | [count_trans_all_langs.txt](#translationscount_trans_all_langstxt) | Number of entries with translation completed and not completed for the languages listed in translation table entries. |
 
 # deck/newgsl_deck.txt
 
@@ -159,3 +160,34 @@ This has one row per language. It summarizes `has_trans` for records in `interme
 * **pct100str**:  num * 100 / denom, rounded to one decimal place
 
 * **pct100**: num * 100 / denom, with no rounding
+
+# translations/count_trans_all_langs.txt
+
+This table reports the number of entries with translation completed and not completed 
+for the languages listed in translation table entries.
+It summarizes the translations in `en_long_trans.txt`. It is a summary of the `has_trans`
+field by the language names `lang_name_b1` - `lang_name_b3`.
+
+Before counting, records with empty `lang_name1` and `lang_name2` are deleted. There
+are a lot of these records for pages with no translation table (e.g., inflections, etc.).
+Records with empty `lang_name1` but populated `lang_name_b2` are also deleted. There are
+currently only a small number of these. Finally, a few other rows were deleted where
+the `lang_name1` and `lang_name2` values did not look like language names. The file
+`input/not_lang_names.txt` stores the values we searched for.
+
+* **lang_name1** - `en_long_trans.lang_name_b1` with the leading bullet '* ' removed
+
+* **lang_name2** - `en_long_trans.lang_name_b2` with '*: ' removed
+
+* **lang_name3** - `en_long_trans.lang_name_b3` with '*:: ' removed
+
+* **n_tte_w_tr** - Counts records where `has_trans == 'Y'`
+
+* **n_tte_wo_tr** - Counts records where `has_trans == 'N'`. We include this in the table
+                    as it's a useful proxy for which language names are often used
+                    to organize subheadings, since we think it's uncommon otherwise for
+                    the translation to otherwise be blank, and we suspect `{{t-needed}}` template use
+                    is rare. Note that this only counts the times the
+                    language appears in a translation table entry without a translation.
+                    There will be many more times the language doesn't appear in the translation
+                    table entry at all.
