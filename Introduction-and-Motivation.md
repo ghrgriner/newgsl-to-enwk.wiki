@@ -1,8 +1,10 @@
-We had two motivations for creating the list of high-frequency vocabulary words and linking the list entries to the appropriate Wiktionary page and translation table, when possible:
+We had two motivations for creating the lists of high-frequency vocabulary words and linking the list entries to the appropriate Wiktionary page and translation table, when possible:
 
 1. To enable Wiktionary authors who want to add translations from English to another language to see what high-frequency words and senses have translations missing
 
 2. To enable Wiktionary users to (somewhat) easily extract the translations from English to an arbitrary language for a list of high-frequency words
+
+After performing analyses on the lists of high-frequency words, we decided it would also be beneficial to also report translation availability statistics across all English-language entries in Wiktionary.
 
 Consider the following:
 
