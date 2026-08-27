@@ -7,7 +7,8 @@ we provide documentation here.
 | Subdirectory of output/ | File name | Description |
 | :----------             | :------   | :--------   |
 | deck | [newgsl_deck.txt](#decknewgsl_decktxt) | Words from the New General Serivces List (new-GSL) (Brezina and Gablasova, 2013)  and modifications made for this analysis. Words are often separate different entries in the new-GSL for different word classes. For cases where multiple new-GSL word classes are on a single entry, we split the entry into multiple rows. |
-| intermediate | [en_sel_wide_trans.txt](#intermediateen_sel_wide_transtxt) | Translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'wide' format for selected languages. |
+| intermediate | [en_sel_wide_trans_fl.txt](#intermediateen_sel_wide_trans_fltxt) | Translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'wide' format for selected languages. |
+| intermediate | [en_sel_wide_trans.txt](#intermediateen_sel_wide_transtxt) | (Deprecated) translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'wide' format for selected languages. This is now replaced by `en_sel_wide_trans_fl.txt`. |
 | intermediate | [tr_avail_by_note_newgsl.txt](#translationstr_avail_by_note_newgsltxt) | One record per note with Y/N indicator for each language whether a translation is available | 
 | intermediate | [tr_lang_sense_newgsl.txt](#intermediatetr_lang_sense_newgsltxt) | The same records and fields as `tr_avail_by_note_newgsl.txt` but also with translation, the line containing the `transtop` template, and a count of the number of languages with a translation. | 
 | translations | [tr_stats_newgsl.txt](#translationstr_stats_newgsltxt) | One record per language with percentage of translations completed (limited to core vocabulary) |
@@ -42,7 +43,7 @@ This file contains entries from the New General Serivces List (new-GSL) (Brezina
 
 * **newgsl_freq_rank** - Gives frequency rank provided in the new-GSL entry. For example, 'A (x, 5)' has a value of 5.
 
-# intermediate/en_sel_wide_trans.txt
+# intermediate/en_sel_wide_trans_fl.txt
 
 This has translation table entries for all pages with English-language entries in the dump file. Translations are provided in a 'wide' format for selected languages.
 
@@ -52,9 +53,43 @@ This has translation table entries for all pages with English-language entries i
 
 * **h4**: level four heading
 
-* **trans_header**: the line in the wikitext with the header of the translation table. In particular, it's any line that starts with `{{trans-top`.
+* **transtop_line**: the line in the wikitext with the header of the translation table. In particular, it's any line that starts with `{{trans-top`.
 
 * **tr_enwk_[lang]**: the final 300+ fields are one per language with the data from the translation table extracted. For each line in a translation table, we search for selected strings that are (should be) used to identify each language. See `src/selected_langs.py` for the list. The remainder of the line after the match is contained in this field. Leading / trailing whitespace is stripped and any tabs are converted to spaces.
+
+# intermediate/en_sel_wide_trans.txt
+
+This has the same structure as `intermediate/en_sel_wide_trans_fl.txt` and almost the same content. This content is deprecated. The difference is that this file is created by extracting the translations from Wiktionary in a 'wide' format for selected languages. The problem with this approach is we then realized we wanted to do some analyses on _all_ languages. Therefore, we created the new export file `intermediate/en_long_trans.txt`. We then derived the wide translation file (`en_sel_wide_trans_fl.txt`) from this new file for analysis.
+
+# intermediate/en_long_trans.txt
+This is the translations extracted in 'long' format. That is, each language in a translation table entry is a record. (In contrast, the `en_sel_wide_trans_fl.txt` is in 'wide' format, where the translations for different languages are different columns.)
+
+* **page**: page name
+
+* **eeseq**: English entry sequence number. This is a number starting at 1 that increments each time an English entry is extracted. It's created for the purpose of ensuring the output translation file pages are ordered as in the dump/export file.
+
+* **tteseq**: translation table entry sequence number. This is a number starting at 1 for each page that increments for each translation table entry that's processed. This is blank if the page has no translation table entries.
+
+* **transtop_line**: the full line in the wikitext with the template that defines the start of the translation table entry. These are identified by selecting
+   lines that start with '{{trans-top' (but not '{{trans_see' or '{{check-trans').
+
+* **h3**: level three heading that the translation table entry is contained in
+
+* **h4**: level four heading that the translation table entry is contained in
+
+* **lev1**: The first-level heading for the language. These are lines in the translation table that are formatted like '* [LANGUAGE NAME]:'.
+            Note that this file contains separate rows for each first, second, and third-level heading. For the rows identifying the second-
+            or third-level headings (i.e., rows where `lev2` or `lev3` are not empty), this will still be populated as the first-level
+            heading the lower-level headings are nested under.
+
+* **lev2**: The second-level heading for the language. These are lines in the translation table that are formatted like '*: [LANGUAGE NAME]:'.
+
+* **lev3**: The third-level heading for the language. These are lines in the translation table that are formatted like '*:: [LANGUAGE NAME]:'.
+
+* **has_trans**: A Y/N indicator whether the translation is available. 'Y' is used when `trans` is not empty and does not contain 't-needed'.
+
+* **trans**: The translation, if available. This is all the text that is to the right of the colon after the [LANGUAGE NAME] in the heading. This may be blank. For example, some first-level headings never have translations, they serve only to organize the second-level headings.
+
 
 # intermediate/tr_avail_by_note_newgsl.txt
 
