@@ -57,7 +57,7 @@ The figure above is a scatterplot of the completion percentages from the previou
 
 ### Translation completion by language and frequency category in New General Services List (n=2499) - Top 81 languages
 
-The figure below shows the translation completion percentage by frequency quartile for the first 81 languages. Figures for the remaining languages are available in the [output/translations](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations) directory.
+The figure below shows the translation completion percentage by frequency quartile for the first 81 languages analyzed. Figures for the remaining languages are available in the [output/translations](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations) directory.
 
 ![A 9-row by 9-column panel plot of bar graphs where each panel is a language.](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/tr_comp_by_freq_cat_1.png)
 
