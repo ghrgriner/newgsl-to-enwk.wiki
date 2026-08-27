@@ -14,7 +14,7 @@ All counts are limited to translation tables in English-language entries.
 
 [a] i.e., unique values of `lang_name1` in the table linked below
 
-[b] i.e., unique values of `lang_name1` - `lang_name3` in the table linked below which by definition the number of rows in the table
+[b] i.e., unique values of `lang_name1` - `lang_name3` in the table linked below which is by definition the number of rows in the table
 
 Counts by language name are available in the file [output/translations/count_trans_all_langs.txt](
 https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/count_trans_all_langs.txt)
