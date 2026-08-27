@@ -1,3 +1,26 @@
+# All pages
+
+### Translation completeness (all languages)
+
+All counts are limited to translation tables in English-language entries.
+
+| Description | N |
+| :----- | -----: |
+| Pages with at least one translation | 141,855 |
+| Translation table entries with at least one translation | 210,198 |
+| Translation table entries translations (sum across all languages) | 2,564,063 |
+| Unique top-level language names used in translation tables [a] | 4,287 |
+| Unique combinations of language names used in translation tables [b] | 5,706  |
+
+[a] i.e., unique values of `lang_name1` in the table linked below
+
+[b] i.e., unique values of `lang_name1` - `lang_name3` in the table linked below which by definition the number of rows in the table
+
+Counts by language name are available in the file [output/translations/count_trans_all_langs.txt](
+https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/count_trans_all_langs.txt)
+
+# Limited to selected languages and pages in specific word lists
+
 ### Availability of translation table in matching part of speech in English-language Wiktionary for New General Services List (n=2506)
 
 | Reason | Frequency | Percent |
