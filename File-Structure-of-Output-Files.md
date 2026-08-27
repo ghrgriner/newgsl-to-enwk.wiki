@@ -7,8 +7,8 @@ we provide documentation here.
 | Subdirectory of output/ | File name | Description |
 | :----------             | :------   | :--------   |
 | deck | [newgsl_deck.txt](#decknewgsl_decktxt) | Words from the New General Serivces List (new-GSL) (Brezina and Gablasova, 2013)  and modifications made for this analysis. Words are often separate different entries in the new-GSL for different word classes. For cases where multiple new-GSL word classes are on a single entry, we split the entry into multiple rows. |
-| intermediate | [en_sel_wide_trans_fl.txt](#intermediateen_sel_wide_trans_fltxt) | Translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'wide' format for selected languages. |
-| intermediate | [en_sel_wide_trans.txt](#intermediateen_sel_wide_transtxt) | (Deprecated) translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'wide' format for selected languages. This is now replaced by `en_sel_wide_trans_fl.txt`. |
+| intermediate | [en_long_trans.txt](#intermediateen_long_transtxt) | Translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'long' format for all languages. |
+| intermediate | [en_sel_wide_trans.txt](#intermediateen_sel_wide_transtxt) | Translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'wide' format for selected languages. |
 | intermediate | [tr_avail_by_note_newgsl.txt](#translationstr_avail_by_note_newgsltxt) | One record per note with Y/N indicator for each language whether a translation is available | 
 | intermediate | [tr_lang_sense_newgsl.txt](#intermediatetr_lang_sense_newgsltxt) | The same records and fields as `tr_avail_by_note_newgsl.txt` but also with translation, the line containing the `transtop` template, and a count of the number of languages with a translation. | 
 | translations | [tr_stats_newgsl.txt](#translationstr_stats_newgsltxt) | One record per language with percentage of translations completed (limited to core vocabulary) |
@@ -43,26 +43,8 @@ This file contains entries from the New General Serivces List (new-GSL) (Brezina
 
 * **newgsl_freq_rank** - Gives frequency rank provided in the new-GSL entry. For example, 'A (x, 5)' has a value of 5.
 
-# intermediate/en_sel_wide_trans_fl.txt
-
-This has translation table entries for all pages with English-language entries in the dump file. Translations are provided in a 'wide' format for selected languages.
-
-* **page**: page name
-
-* **h3**: level three heading
-
-* **h4**: level four heading
-
-* **transtop_line**: the line in the wikitext with the header of the translation table. In particular, it's any line that starts with `{{trans-top`.
-
-* **tr_enwk_[lang]**: the final 300+ fields are one per language with the data from the translation table extracted. For each line in a translation table, we search for selected strings that are (should be) used to identify each language. See `src/selected_langs.py` for the list. The remainder of the line after the match is contained in this field. Leading / trailing whitespace is stripped and any tabs are converted to spaces.
-
-# intermediate/en_sel_wide_trans.txt
-
-This has the same structure as `intermediate/en_sel_wide_trans_fl.txt` and almost the same content. This content is deprecated. The difference is that this file is created by extracting the translations from Wiktionary in a 'wide' format for selected languages. The problem with this approach is we then realized we wanted to do some analyses on _all_ languages. Therefore, we created the new export file `intermediate/en_long_trans.txt`. We then derived the wide translation file (`en_sel_wide_trans_fl.txt`) from this new file for analysis.
-
 # intermediate/en_long_trans.txt
-This is the translations extracted in 'long' format. That is, each language in a translation table entry is a record. (In contrast, the `en_sel_wide_trans_fl.txt` is in 'wide' format, where the translations for different languages are different columns.)
+This is the translations extracted in 'long' format. That is, each language in a translation table entry is a record. (In contrast, the `en_sel_wide_trans.txt` is in 'wide' format, where the translations for different languages are different columns.)
 
 * **page**: page name
 
@@ -71,25 +53,55 @@ This is the translations extracted in 'long' format. That is, each language in a
 * **tteseq**: translation table entry sequence number. This is a number starting at 1 for each page that increments for each translation table entry that's processed. This is blank if the page has no translation table entries.
 
 * **transtop_line**: the full line in the wikitext with the template that defines the start of the translation table entry. These are identified by selecting
-   lines that start with '{{trans-top' (but not '{{trans_see' or '{{check-trans').
+   lines that start with '{{trans-top' (but not '{{trans-see' or '{{checktrans-top').
 
 * **h3**: level three heading that the translation table entry is contained in
 
 * **h4**: level four heading that the translation table entry is contained in
 
-* **lev1**: The first-level heading for the language. These are lines in the translation table that are formatted like '* [LANGUAGE NAME]:'.
-            Note that this file contains separate rows for each first, second, and third-level heading. For the rows identifying the second-
-            or third-level headings (i.e., rows where `lev2` or `lev3` are not empty), this will still be populated as the first-level
-            heading the lower-level headings are nested under.
+* **lang_name_b1**: First-level header (including the language name and
+                bullet) within one section of a translation table. These
+                are from lines formatted as '* [LANGUAGE NAME]:', but the
+                ':' is not included in the output. In cases where the
+                headings are hiearchical / indented, this value is stored
+                and repeated on the file records that give the later
+                headings. For example, for Serbo-Croatian, there will be
+                one row with `lang_name_b1 == '* Serbo-Croatian'` and
+                `trans` empty, and then a row with
+                `lang_name_b1 == '* Serbo-Croatian'` and
+                `lang_name_b2 == '*: Cyrillic'` with `trans` populated, and
+                then a row with
+                `lang_name_b1 == '* Serbo-Croatian'` and
+                `lang_name_b2 == '*: Latin'` with `trans` populated.
+                Lastly, note that this field is simply any text starting
+                with '* ' until a colon. We do not check here whether the
+                text actually contains a language name.
 
-* **lev2**: The second-level heading for the language. These are lines in the translation table that are formatted like '*: [LANGUAGE NAME]:'.
+* **lang_name_b2**: Second-level header within one section of a
+                translation table. These are from lines formatted as
+                '*: [LANGUAGE NAME]:'.
 
-* **lev3**: The third-level heading for the language. These are lines in the translation table that are formatted like '*:: [LANGUAGE NAME]:'.
+* **lang_name_b3**: Second-level header within one section of a
+                translation table. These are from lines formatted as
+                '*:: [LANGUAGE NAME]:'.
 
 * **has_trans**: A Y/N indicator whether the translation is available. 'Y' is used when `trans` is not empty and does not contain 't-needed'.
 
 * **trans**: The translation, if available. This is all the text that is to the right of the colon after the [LANGUAGE NAME] in the heading. This may be blank. For example, some first-level headings never have translations, they serve only to organize the second-level headings.
 
+# intermediate/en_sel_wide_trans.txt
+
+This has translation table entries for all pages with English-language entries in the dump file. Translations are provided in a 'wide' format for selected languages. The fields are a subset of those in [en_long_trans.txt](#intermediateen_long_transtxt), except for the variables named `tr_enwk_[lang]`.
+
+* **page**: from `en_long_trans.txt`
+
+* **eeseq**: from `en_long_trans.txt`
+
+* **h3**: from `en_long_trans.txt`
+
+* **h4**: from `en_long_trans.txt`
+
+* **tr_enwk_[lang]**: the variables contain the value of the `trans` field from `en_long_trans.txt` for selected languages. The `lang_name_b1` and `lang_name_b2` fields are used with the list in `src/selected_langs.py` to set the `[lang]` code used in the variable name.
 
 # intermediate/tr_avail_by_note_newgsl.txt
 
