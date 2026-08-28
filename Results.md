@@ -1,10 +1,4 @@
-[These numbers are a little out of date vs the current programs in the repository.
-
-* The last commit had 9 languages in the final table (maybe also in the top 10 table) where the numerator decreased by 1 for the completion percentages. The last commit was for also assigning part of speech using the fifth-level header. We will not update this page yet and see if we have more minor changes first.
-
-* The _Deutsch im Blick_ results now drop 'Carnival' from the denominator, as there is no translation table on the page.
-
-]
+These numbers are a little out of date vs the current programs in the repository. See [pending updates to results](#Pending-updates-to-results) for details.
 
 # All pages
 
@@ -390,3 +384,16 @@ The table is ordered by descending new-GSL completion rate.
 DiB = Deutsch im Blick; new-GSL = New General Services List; Num = numerator; Q1 = new-GSL frequency quintile 1 (most frequent), Q2 = new-GSL frequency quintile 2, etc.
 
 [a] We count as a completed translation an entry that is not blank and does not contain `t-needed`, as the latter is the name of a [Wiktionary template that requests a translation entry](https://en.wiktionary.org/wiki/Template:t-needed#top).
+
+# Pending updates to results
+
+* A recent commit had 9 languages in the final table (maybe also in the top 10 table) where the numerator decreased by 1 for the completion percentages. The commit was also for assigning part of speech using the fifth-level header. We will not update this page yet and see if we have more minor changes first.
+
+* The _Deutsch im Blick_ results now drop 'Carnival' from the denominator, as there is no translation table on the page.
+
+* We added 'Particle', 'Punctuation mark', and 'Postposition' as valid parts of speech. This decreased the completion percentage
+slightly for several languages. Words that previously had missing part of speech now
+    had part of speech assigned, so there were fewer translation table
+    entries that were considered when determining if any translation table
+    entry had a completion. (Because words with missing part of speech
+    would be counted as translated if any entry had a translation.)
