@@ -181,6 +181,8 @@ the `lang_name1` and `lang_name2` values did not look like language names. The f
 
 * **lang_name3** - `en_long_trans.lang_name_b3` with '*:: ' removed
 
+* **n_page_w_tr** - Counts pages where `has_trans == 'Y'` for at least one translation table entry
+
 * **n_tte_w_tr** - Counts records where `has_trans == 'Y'`
 
 * **n_tte_wo_tr** - Counts records where `has_trans == 'N'`. We include this in the table
