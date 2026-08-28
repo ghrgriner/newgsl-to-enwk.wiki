@@ -1,4 +1,10 @@
-[These numbers are a little out of date vs the current programs in the repository. The last commit had 9 languages in the final table (maybe also in the top 10 table) where the numerator decreased by 1 for the completion percentages. The last commit was for also assigning part of speech using the fifth-level header. We will not update this page yet and see if we have more minor changes first.]
+[These numbers are a little out of date vs the current programs in the repository.
+
+* The last commit had 9 languages in the final table (maybe also in the top 10 table) where the numerator decreased by 1 for the completion percentages. The last commit was for also assigning part of speech using the fifth-level header. We will not update this page yet and see if we have more minor changes first.
+
+* The _Deutsch im Blick_ results now drop 'Carnival' from the denominator, as there is no translation table on the page.
+
+]
 
 # All pages
 
