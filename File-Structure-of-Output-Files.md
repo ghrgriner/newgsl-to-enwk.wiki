@@ -9,7 +9,7 @@ we provide documentation here.
 | deck | [newgsl_deck.txt](#decknewgsl_decktxt) | Words from the New General Serivces List (new-GSL) (Brezina and Gablasova, 2013)  and modifications made for this analysis. Words are often separate different entries in the new-GSL for different word classes. For cases where multiple new-GSL word classes are on a single entry, we split the entry into multiple rows. |
 | intermediate | [en_long_trans.txt](#intermediateen_long_transtxt) | Translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'long' format for all languages. |
 | intermediate | [en_sel_wide_trans.txt](#intermediateen_sel_wide_transtxt) | Translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'wide' format for selected languages. |
-| intermediate | [tr_avail_by_note_newgsl.txt](#translationstr_avail_by_note_newgsltxt) | One record per note with Y/N indicator for each language whether a translation is available | 
+| intermediate | [tr_avail_by_note_newgsl.txt](#translationstr_avail_by_note_newgsltxt) | One record per note per translation table entry with Y/N indicator for each language whether a translation is available | 
 | intermediate | [tr_lang_sense_newgsl.txt](#intermediatetr_lang_sense_newgsltxt) | The same records and fields as `tr_avail_by_note_newgsl.txt` but also with translation, the line containing the `transtop` template, and a count of the number of languages with a translation. | 
 | translations | [tr_stats_newgsl.txt](#translationstr_stats_newgsltxt) | One record per language with percentage of translations completed (limited to core vocabulary) |
 | translations | [count_trans_all_langs.txt](#translationscount_trans_all_langstxt) | Number of entries with translation completed and not completed for the languages listed in translation table entries. |
@@ -106,13 +106,17 @@ This has translation table entries for all pages with English-language entries i
 
 # intermediate/tr_avail_by_note_newgsl.txt
 
-TBD: update intro
+This table is one record per note (`word_id`) per translation table entry. Translation table entries are kept if `enwk_part_of_speech == newgsl_deck.enwk_pos` or `newgsl_deck.enwk_pos == ''`. 
 
 * **word_id** - `newgsl_deck.word_id` 
 
 * **page** -  `newgsl_deck.page (TBD: need to add)
 
-* **enwk_part_of_speech** - `en_sel_wide_trans.enwk_part_of_speech`
+* **enwk_part_of_speech** - This is the part of speech the translation table / translation table entry occurs in. It's obtained by searching the `h3`, `h4`, and `h5` fields in `en_sel_wide_trans` for values that we consider parts of speech. These are currently: 
+{'Adjective','Adverb','Noun','Verb','Conjunction',
+    'Contraction','Derived terms','Determiner','Interjection','Article',
+    'Number','Numeral','Phrase','Prefix','Preposition','Prepositional phrase',
+   'Pronoun','Proper noun','Suffix'}
 
 * **tt_param1** - the first parameter of the `transtop` template (i.e., gloss for a sense) extracted
                   from the token(s) of `en_sel_wide_trans.transtop_line`
