@@ -96,11 +96,11 @@ This has translation table entries for all pages with English-language entries i
 
 * **page**: from `en_long_trans.txt`
 
-* **eeseq**: from `en_long_trans.txt`
-
 * **h3**: from `en_long_trans.txt`
 
 * **h4**: from `en_long_trans.txt`
+
+* **tteseq**: from `en_long_trans.txt`
 
 * **tr_enwk_[lang]**: the variables contain the value of the `trans` field from `en_long_trans.txt` for selected languages. The `lang_name_b1` and `lang_name_b2` fields are used with the list in `src/selected_langs.py` to set the `[lang]` code used in the variable name.
 
