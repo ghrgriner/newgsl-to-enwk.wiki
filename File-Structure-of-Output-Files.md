@@ -191,3 +191,9 @@ the `lang_name1` and `lang_name2` values did not look like language names. The f
                     language appears in a translation table entry without a translation.
                     There will be many more times the language doesn't appear in the translation
                     table entry at all.
+
+* **n_tte_icho_w_tr** - For top-level records (e.g., where `lang_name2` and `lang_name3` are empty), 
+                    this counts entries for which there is a translation for the language or any of
+                    its child languages (languages indented below it). For non top-level records, this
+                    is blank. The `icho` piece in the name is short for 'include children (once)'
+                    since we add at most 1 per entry even if multiple children have translations.
