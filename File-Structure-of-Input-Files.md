@@ -2,7 +2,7 @@
 
 This file maps combinations of names (up to three hierarchical levels) from translation table entries to `lang_code` and `lang_desc`.
 Translation completion analysis for the new-GSL and _Deutsch im Blick_ vocabulary lists are limited to those with `lang_code` not empty.
-If a combination is not present in this table, the `lang_code` and `lang_desc` will be set to blank (and hence omitted from the analyses just mentioned). This table can be changed by the user to control which languages are selected. The default table provided in the repository is described below after the field listing.
+If a combination is not present in this table, the `lang_code` and `lang_desc` will be set to blank (and hence omitted from the analyses just mentioned). This table can be changed by the user to control which languages are selected. The default table provided in the repository is described [below](#Default-table) after the field listing. The fields in this table are:
 
 * **lang_name1** - `en_long_trans.lang_name_b1` with the leading bullet '* ' removed
 
@@ -36,16 +36,16 @@ the language.
 
 There are two types of codes in this override file:
 
-(i) `lang_code` does not contain '_'. These matches the code in:
+(i) `lang_code` does not contain '\_'. These matches the code in:
        https://en.wiktionary.org/wiki/Wiktionary:List_of_languages/special#Etymology-only_languages (29 Aug 2026)
 
-(ii) `lang_code` contains '_' and the letter after the underscore is
-       capitalized. These codes are of the form '[lang]_[Script]'. We use the
+(ii) `lang_code` contains '\_' and the letter after the underscore is
+       capitalized. These codes are of the form '[lang]\_[Script]'. We use the
        script codes as listed in:
        https://en.wiktionary.org/wiki/Wiktionary:List_of_languages
 
 When `lang_code` was used from the override file, the `lang_desc` used was
-`lang_name1` + ': ' + `lang_name2`.
+`lang_name1 + ': ' + lang_name2`.
 
 Note that we use this `lang_code` in our programs to provide a short
 language/variant identifier in variable names. For convenience and to avoid
