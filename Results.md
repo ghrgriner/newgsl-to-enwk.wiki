@@ -1,4 +1,4 @@
-These numbers are a little out of date vs the current programs in the repository. See [pending updates to results](#Pending-updates-to-results) for details.
+Under construction ...
 
 # All pages
 
@@ -25,6 +25,7 @@ https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/count_
 
 ### Availability of translation table in matching part of speech in English-language Wiktionary for New General Services List (n=2506)
 
+<!-- From src/run_trans_stats_newgsl.py stdout -->
 | Reason | Frequency | Percent |
 | :---   | ---: | ---: |
 | Translations not available | 7 |  0.3   |
@@ -34,17 +35,18 @@ https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/count_
 
 The table is ordered by descending new-GSL completion rate.
 
+<!-- from output/intermediate/tr_stats_combined_md.txt -->
 | Code | Language | new-GSL N Completed (%) [a] | Q1 | Q2 | Q3 | Q4 | Q5 | DiB N Completed (%) [a] |
 | :--- | :----- | ----: | ----: | ----: | ----: | ----: | ----: | ----: | 
-| fi | Finnish | 2477 (99.1)| 499 (99.2)| 503 (100.0)| 492 (98.4)| 495 (99.0)| 488 (99.0)| 2127 (96.5)|
+| fi | Finnish | 2477 (99.1)| 499 (99.2)| 503 (100.0)| 492 (98.4)| 495 (99.0)| 488 (99.0)| 2127 (96.6)|
 | fr | French | 2471 (98.9)| 499 (99.2)| 499 (99.2)| 494 (98.8)| 492 (98.4)| 487 (98.8)| 2078 (94.3)|
 | es | Spanish | 2470 (98.8)| 499 (99.2)| 501 (99.6)| 497 (99.4)| 488 (97.6)| 485 (98.4)| 2071 (94.0)|
 | de | German | 2468 (98.8)| 501 (99.6)| 498 (99.0)| 499 (99.8)| 491 (98.2)| 479 (97.2)| 2142 (97.2)|
-| pt | Portuguese | 2459 (98.4)| 498 (99.0)| 497 (98.8)| 494 (98.8)| 490 (98.0)| 480 (97.4)| 2055 (93.2)|
 | ru | Russian | 2459 (98.4)| 497 (98.8)| 497 (98.8)| 492 (98.4)| 495 (99.0)| 478 (97.0)| 2073 (94.1)|
+| pt | Portuguese | 2459 (98.4)| 498 (99.0)| 497 (98.8)| 494 (98.8)| 490 (98.0)| 480 (97.4)| 2055 (93.3)|
 | it | Italian | 2430 (97.2)| 492 (97.8)| 491 (97.6)| 490 (98.0)| 482 (96.4)| 475 (96.3)| 1952 (88.6)|
-| bg | Bulgarian | 2419 (96.8)| 479 (95.2)| 497 (98.8)| 487 (97.4)| 483 (96.6)| 473 (95.9)| 1862 (84.5)|
-| pl | Polish | 2387 (95.5)| 494 (98.2)| 486 (96.6)| 475 (95.0)| 468 (93.6)| 464 (94.1)| 1993 (90.4)|
+| bg | Bulgarian | 2417 (96.7)| 477 (94.8)| 497 (98.8)| 487 (97.4)| 483 (96.6)| 473 (95.9)| 1862 (84.5)|
+| pl | Polish | 2387 (95.5)| 494 (98.2)| 486 (96.6)| 475 (95.0)| 468 (93.6)| 464 (94.1)| 1993 (90.5)|
 | nl | Dutch | 2375 (95.0)| 487 (96.8)| 486 (96.6)| 477 (95.4)| 468 (93.6)| 457 (92.7)| 1944 (88.2)|
 
 DiB = Deutsch im Blick, new-GSL = New General Services List, Q1 = new-GSL frequency quintile 1 (most frequent), Q2 = new-GSL frequency quintile 2, etc.
@@ -59,7 +61,7 @@ The figure above is a scatterplot of the completion percentages from the previou
 
 ### Translation completion by language and frequency category in New General Services List (n=2499) - Top 81 languages
 
-The figure below shows the translation completion percentage by frequency quartile for the first 81 languages analyzed. Figures for the remaining languages are available in the [output/translations](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations) directory.
+The figure below shows the translation completion percentage by frequency quartile for the top 81 languages analyzed. That is, this presents of the languages analyzed, the top 81 by descending new-GSL completion. Figures for the remaining languages are available in the [output/translations](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations) directory.
 
 ![A 9-row by 9-column panel plot of bar graphs where each panel is a language.](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/tr_comp_by_freq_cat_1.png)
 
@@ -70,6 +72,7 @@ Q1 = new-GSL frequency quintile 1 (most frequent), Q2 = new-GSL frequency quinti
 
 The table is ordered by descending new-GSL completion rate.
 
+<!-- from output/intermediate/tr_stats_combined_md.txt -->
 | Code | Language | new-GSL Num (%) [a] | Q1 | Q2 | Q3 | Q4 | Q5 | DiB Num (%) [a] |
 | :--- | :----- | ----: | ----: | ----: | ----: | ----: | ----: | ----: | 
 | fi | Finnish | 2477 (99.1)| 499 (99.2)| 503 (100.0)| 492 (98.4)| 495 (99.0)| 488 (99.0)| 2127 (96.5)|
@@ -384,16 +387,3 @@ The table is ordered by descending new-GSL completion rate.
 DiB = Deutsch im Blick; new-GSL = New General Services List; Num = numerator; Q1 = new-GSL frequency quintile 1 (most frequent), Q2 = new-GSL frequency quintile 2, etc.
 
 [a] We count as a completed translation an entry that is not blank and does not contain `t-needed`, as the latter is the name of a [Wiktionary template that requests a translation entry](https://en.wiktionary.org/wiki/Template:t-needed#top).
-
-# Pending updates to results
-
-* A recent commit had 9 languages in the final table (maybe also in the top 10 table) where the numerator decreased by 1 for the completion percentages. The commit was also for assigning part of speech using the fifth-level header. We will not update this page yet and see if we have more minor changes first.
-
-* The _Deutsch im Blick_ results now drop 'Carnival' from the denominator, as there is no translation table on the page.
-
-* We added 'Particle', 'Punctuation mark', and 'Postposition' as valid parts of speech. This decreased the completion percentage
-slightly for several languages. Words that previously had missing part of speech now
-    had part of speech assigned, so there were fewer translation table
-    entries that were considered when determining if any translation table
-    entry had a completion. (Because words with missing part of speech
-    would be counted as translated if any entry had a translation.)
