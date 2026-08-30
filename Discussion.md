@@ -23,3 +23,5 @@
 * For the 'preposition or conjunction' word class in new-GSL, we assigned each entry to one of the two categories. But there are some words (e.g., 'before', 'after') where both parts of speech are important. The question is: (a) leave it, (b) set both categories on some words, (c) set both categories on all words.
 
 * Deltas from previous month would be nice to have in the table.
+
+* The 7 words in the new-GSL that have no translation table should properly be in the denominator when calculating translation completeness. Excluding them was a holdover from the _Deutsch im Blick_ analysis where the majority of words with no translation table entry are phrases that are sum of parts, which should not be in the denominator (because such phrases are generally not added to Wiktionary, unless one of a few exceptions applies).
