@@ -14,6 +14,12 @@ If a combination is not present in this table, the `lang_code` and `lang_desc` w
 
 * **lang_desc** - Description used as label of this language in tables and figures. Note that in the panel plots showing translation completion by language, a ':' in this is replaced with a newline when creating the subplot title.
 
+Users who modify this table should use caution if using the same `lang_code` on multiple rows. This may not have
+the intended effect, as translation table entries where the `lang_code` is duplicated are removed before analysis.
+Users would want to change this code (e.g., to remove duplicates but prioritize keeping a duplicate with the translation
+completed). This de-duplicated file is also used to make `output/intermediate/tr_lang_sense_newgsl.txt`, so users who want
+the duplicate values there would also have to rework how that file is made.
+
 ## Default table
 
 The default table contains combinations of `lang_name1` - `lang_name3` with at
