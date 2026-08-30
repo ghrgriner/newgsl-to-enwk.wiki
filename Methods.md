@@ -24,7 +24,7 @@ Note that although we describe here the methods for analyzing the Deutsch im Bli
 
 When analyzing translation completeness for all English-language entries in Wiktionary, we considered all languages entered in Wiktionary translation tables. Wiktionary translation tables allow names to be presented in a hierarchical / indented manner, and we considered all combinations of the first three levels of the hierarchy.
 
-When analyzing the new-GSL and _Deutsch im Blick_ vocabulary, we selected for reporting the languages used from the translation table for 'apple' (fruit). We included all languages not entered in a hierarchical manner but excluded those languages at the second level or higher in the hierarchy if we thought the text at the start of the line would not uniquely identify the language or dialect/variant. For example, we omitted both variants of Serbo-Croatian since the Cyrillic variant starts the line with the string ':* Cyrillic:', and ':* Cyrillic' is also a sub-heading for Old Church Slavonic. The languages were subset in this manner because at the time of the analysis we had not extracted the hierarchical language name information on each record and wanted languages where the name could be identified just from the line with the translation.
+When analyzing the new-GSL and _Deutsch im Blick_ vocabulary, we selected for reporting languages the languages that were used for translations on at least 150 pages in English-language entries across Wiktionary.
 
 # Statistical Analysis
 
