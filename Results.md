@@ -1,11 +1,11 @@
-Under construction ...
-
 # All pages
 
 ### Translation completeness (all languages)
 
 All counts are limited to translation tables in English-language entries.
 
+<!-- From run_count_tr_all_langs.py stdout -->
+<!-- 5th row is n rows from printing last data frame; 3rd rows is 'Y' freq in `has_trans` freq table -->
 | Description | N |
 | :----- | -----: |
 | Pages with at least one translation | 141,855 |
