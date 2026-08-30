@@ -74,9 +74,12 @@ This contains the translations extracted in 'long' format. That is, each languag
                 then a row with
                 `lang_name_b1 == '* Serbo-Croatian'` and
                 `lang_name_b2 == '*: Latin'` with `trans` populated.
-                Lastly, note that this field is simply any text starting
+                Note that this field is simply any text starting
                 with '* ' until a colon. We do not check here whether the
-                text actually contains a language name.
+                text actually contains a language name. Finally, we performed a bit
+                of data cleaning / recoding in the program to account for a few common
+                data entry / formatting errors. See `_clean_line` function in
+                `extract_enwk_tr_long.py` for corrections made.
 
 * **lang_name_b2**: Second-level header within one section of a
                 translation table. These are from lines formatted as
