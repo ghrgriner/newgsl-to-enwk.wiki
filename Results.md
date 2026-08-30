@@ -13,10 +13,13 @@ All counts are limited to translation tables in English-language entries.
 | Translation table entries translations (sum across all languages) | 2,564,063 |
 | Unique top-level language names used in translation tables [a] | 4,287 |
 | Unique combinations of language names used in translation tables [b] | 5,706  |
+| Languages with translations in English-language entries on >= 150 pages in July 2026 dump [c] | 444 |
 
 [a] i.e., unique values of `lang_name1` in the table linked below
 
 [b] i.e., unique values of `lang_name1` - `lang_name3` in the table linked below which is by definition the number of rows in the table
+
+[c] These are the languages for which we analyzed translation completion in the new-GSL and _Deutsch im Blick_ vocabulary lists.
 
 Counts by language name are available in the file [output/translations/count_trans_all_langs.txt](
 https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/count_trans_all_langs.txt)
