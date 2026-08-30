@@ -12,7 +12,7 @@
 
 * We could add completion percentages for common word categories, such as seasons, days of the week, numbers, prepositions, etc. It may be helpful that related words are often introduced in the same section in Deutsch im Blick, or we could simply create the categorizations manually.
 
-* We used definitions of translation completeness for the new-GSL and Deutsch im Blick, which precludes direct comparison of the results. In our opinion, the definition that limits consideration to selected senses is more important. We could analyze the Deutsch im Blick data using the new-GSL definition and see if the difference is small.
+* We used different definitions of translation completeness for the new-GSL and Deutsch im Blick, which precludes direct comparison of the results. In our opinion, the definition that limits consideration to selected senses is more important. We could analyze the Deutsch im Blick data using the new-GSL definition and see if the difference is small.
 
 * Related to the above, the 2500+ entries in the new-GSL list lead to about 12000 entries in the translation tables if we don't filter by sense. (TBD: add this to 'Results' page also). It would be therefore be useful to restrict the senses to the important senses. A potentially useful proxy for importance is the count of existing translations. Filtering by the maximum value or by values greater than some threshold is likely to select an important sense.
 
