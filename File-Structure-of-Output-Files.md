@@ -99,13 +99,26 @@ This has translation table entries for all pages with English-language entries i
 
 * **page**: from `en_long_trans.txt`
 
+* **tteseq**: from `en_long_trans.txt`
+
 * **h3**: from `en_long_trans.txt`
 
 * **h4**: from `en_long_trans.txt`
 
-* **tteseq**: from `en_long_trans.txt`
+* **h5**: from `en_long_trans.txt`
 
-* **tr_enwk_[lang]**: the variables contain the value of the `trans` field from `en_long_trans.txt` for selected languages. The `lang_name_b1` and `lang_name_b2` fields are used with the list in `src/selected_langs.py` to set the `[lang]` code used in the variable name.
+* **enwk_part_of_speech**: This is the part of speech the translation table / translation table entry occurs in. It's obtained by searching the `h3`, `h4`, and `h5` fields for values that we consider parts of speech. These are currently: 
+{'Adjective','Adverb','Noun','Verb','Conjunction',
+    'Contraction','Derived terms','Determiner','Interjection','Article',
+    'Number','Numeral','Phrase','Prefix','Preposition','Prepositional phrase',
+   'Pronoun','Proper noun','Suffix','Particle','Punctuation mark','Postposition',
+   'Proverb','Interfix'}.
+
+* **transtop_line** - from `en_long_trans.txt`
+
+* **trans_count** - number of translations for the entry where translation available for top-level language code. That is, it counts the entries in `en_long_trans.txt` where `lang_name_b2` and `lang_name_b3` are empty and `has_trans == 'Y'`.
+
+* **tr_enwk_[lang_code]**: the variables contain the value of the `trans` field from `en_long_trans.txt` for selected languages. The bullets are removed from `lang_name_b1` and `lang_name_b2` and the `lang_code` is looked up in `input/lang_names_to_code.txt`. These columns are ordered alphabetically.
 
 # intermediate/tr_avail_by_note_newgsl.txt
 
@@ -115,11 +128,7 @@ This table is one record per note (`word_id`) per translation table entry. Trans
 
 * **page** -  `newgsl_deck.page (TBD: need to add)
 
-* **enwk_part_of_speech** - This is the part of speech the translation table / translation table entry occurs in. It's obtained by searching the `h3`, `h4`, and `h5` fields in `en_sel_wide_trans` for values that we consider parts of speech. These are currently: 
-{'Adjective','Adverb','Noun','Verb','Conjunction',
-    'Contraction','Derived terms','Determiner','Interjection','Article',
-    'Number','Numeral','Phrase','Prefix','Preposition','Prepositional phrase',
-   'Pronoun','Proper noun','Suffix'}
+* **enwk_part_of_speech** - see `en_sel_wide_trans.enwk_part_of_speech`
 
 * **tt_param1** - the first parameter of the `transtop` template (i.e., gloss for a sense) extracted
                   from the token(s) of `en_sel_wide_trans.transtop_line`
