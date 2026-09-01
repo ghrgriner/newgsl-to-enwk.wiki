@@ -28,11 +28,20 @@ https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/count_
 
 ### Availability of translation table in matching part of speech in English-language Wiktionary for New General Services List (n=2506)
 
-<!-- From src/run_trans_stats_newgsl.py stdout -->
+<!-- From output/intermediate/tr_attrition_md.txt -->
 | Reason | Frequency | Percent |
 | :---   | ---: | ---: |
-| Translations not available | 7 |  0.3   |
-| Translations available  |  2499  |  99.7   |
+| Page exists but no translation table [a] | 7 | 0.3 |
+| Matching translation entry or entries expected but none available [b] | 0 | 0.0 |
+| Matching translation entry or entries available [c] | 2499 | 99.7 |
+
+[a] The part of speech section may or may not exist on the page.
+
+[b] This can occur if a translation file is analyzed from a later download that 
+    the download used to assign the `enwk_page` value in `output/deck/newgsl_deck.txt`. 
+    This can also occur if only a subset of the translation file was used (e.g., during testing).
+
+[c] These are the list entries included in the translation completion analysis below.
 
 ### Translation completion by language [Top 10 Languages] (any completed on matching part of speech) in New General Services List (n=2499) and translation completion by language (all matching or partially-matching senses completed) from Deutsch im Blick core vocabulary (n=2204)
 
