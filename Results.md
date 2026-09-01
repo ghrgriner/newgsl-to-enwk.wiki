@@ -44,7 +44,7 @@ We also note that the translation counts above are based on `en_long_trans.txt` 
 
 [c] These are the list entries included in the translation completion analysis below.
 
-### Translation completion by language [Top 10 Languages] (any completed on matching part of speech) in New General Services List (n=2499) and translation completion by language (all matching or partially-matching senses completed) from Deutsch im Blick core vocabulary (n=2204)
+### Translation completion by language [Top 10 Languages] (any completed on matching part of speech) in New General Services List (n=2499) and translation completion by language (all matching or partially-matching senses completed) from Deutsch im Blick core vocabulary (n=2203)
 
 The table is ordered by descending new-GSL completion proportion.
 
@@ -66,7 +66,7 @@ DiB = Deutsch im Blick, new-GSL = New General Services List, Q1 = new-GSL freque
 
 [a] We count as a completed translation an entry that is not blank and does not contain `t-needed`, as the latter is the name of a [Wiktionary template that requests a translation entry](https://en.wiktionary.org/wiki/Template:t-needed#top).
 
-### Translation completion by language (any completed on matching part of speech) in New General Services List (n=2499) and translation completion by language (all matching or partially-matching senses completed) from Deutsch im Blick core vocabulary (n=2204)
+### Translation completion by language (any completed on matching part of speech) in New General Services List (n=2499) and translation completion by language (all matching or partially-matching senses completed) from Deutsch im Blick core vocabulary (n=2203)
 
 ![Scatterplot of new-GSL translation completion percentage on x-axis and Deutsch im Blick translation completion percentage on y-axis. The plot shows a very strong correlation.](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/newgsl_by_dib_scatterplot.png)
 
@@ -81,7 +81,7 @@ The figure below shows the translation completion percentage by frequency quarti
 Q1 = new-GSL frequency quintile 1 (most frequent), Q2 = new-GSL frequency quintile 2, etc.
 
 
-### Translation completion by language (any completed on matching part of speech) in New General Services List (n=2499) and translation completion by language (all matching or partially-matching senses completed) from Deutsch im Blick core vocabulary (n=2204)
+### Translation completion by language (any completed on matching part of speech) in New General Services List (n=2499) and translation completion by language (all matching or partially-matching senses completed) from Deutsch im Blick core vocabulary (n=2203)
 
 The table is ordered by descending new-GSL completion proportion.
 
