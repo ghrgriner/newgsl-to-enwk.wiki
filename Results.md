@@ -4,8 +4,7 @@
 
 All counts are limited to translation tables in English-language entries.
 
-<!-- From run_count_tr_all_langs.py stdout -->
-<!-- 5th row is n rows from printing last data frame; 3rd rows is 'Y' freq in `has_trans` freq table -->
+<!-- From output/intermediate/all_lang_stats.txt -->
 | Description | N |
 | :----- | -----: |
 | Pages with at least one translation | 141,894 |
@@ -23,6 +22,8 @@ All counts are limited to translation tables in English-language entries.
 
 Counts by language name are available in the file [output/translations/count_trans_all_langs.txt](
 https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/count_trans_all_langs.txt)
+
+We also note that the translation counts above are based on `en_long_trans.txt` where `has_trans == 'Y'`. We omit from these counts a small number of records where (1) `lang_name_b1` is empty and `lang_name_b2` is not; or (2) a language was not specified in `lang_name2` and some miscellaneous data formatting problems (see `input/not_lang_names.txt` for the latter list). There are also a large number of records in `en_long_trans.txt` that were inserted if the page had a English-language entry but no translation tables. These have `tteseq` empty. These are also omitted from the above counts.
 
 # Limited to selected languages and pages in specific word lists
 
