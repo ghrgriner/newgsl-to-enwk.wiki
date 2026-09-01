@@ -116,7 +116,7 @@ This has translation table entries for all pages with English-language entries i
 
 * **transtop_line** - from `en_long_trans.txt`
 
-* **trans_count** - number of translations for the entry where translation available for top-level language code. That is, it counts the entries in `en_long_trans.txt` where `lang_name_b2` and `lang_name_b3` are empty and `has_trans == 'Y'`.
+* **trans_count** - number of translations for the entry where a translation is available for top-level language code. That is, for each `page` by `tteseq` combination, it counts the entries in `en_long_trans.txt` where `has_trans == 'Y'`.
 
 * **tr_enwk_[lang_code]**: the variables contain the value of the `trans` field from `en_long_trans.txt` for selected languages. The bullets are removed from `lang_name_b1` and `lang_name_b2` and the `lang_code` is looked up in `input/lang_names_to_code.txt`. These columns are ordered alphabetically.
 
