@@ -37,9 +37,9 @@ https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/count_
 
 [a] The part of speech section may or may not exist on the page.
 
-[b] This can occur if a translation file is analyzed from a later download that 
+[b] This can occur if a translation file is analyzed from a different download than 
     the download used to assign the `enwk_page` value in `output/deck/newgsl_deck.txt`. 
-    This can also occur if only a subset of the translation file was used (e.g., during testing).
+    This can also occur if only a subset of the translation file was analyzed (e.g., during testing).
 
 [c] These are the list entries included in the translation completion analysis below.
 
