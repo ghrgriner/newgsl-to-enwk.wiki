@@ -46,7 +46,7 @@ We also note that the translation counts above are based on `en_long_trans.txt` 
 
 ### Translation completion by language [Top 10 Languages] (any completed on matching part of speech) in New General Services List (n=2499) and translation completion by language (all matching or partially-matching senses completed) from Deutsch im Blick core vocabulary (n=2204)
 
-The table is ordered by descending new-GSL completion rate.
+The table is ordered by descending new-GSL completion proportion.
 
 <!-- from output/intermediate/tr_stats_combined_md.txt -->
 | Code | Language | new-GSL N Completed (%) [a] | Q1 | Q2 | Q3 | Q4 | Q5 | DiB N Completed (%) [a] |
@@ -74,7 +74,7 @@ The figure above is a scatterplot of the completion percentages from the previou
 
 ### Translation completion by language and frequency category in New General Services List (n=2499) - Top 81 languages
 
-The figure below shows the translation completion percentage by frequency quartile for the top 81 languages analyzed. That is, this presents of the languages analyzed, the top 81 by descending new-GSL completion. Figures for the remaining languages are available in the [output/translations](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations) directory.
+The figure below shows the translation completion percentage by frequency quartile for the top 81 languages analyzed. That is, this presents of the languages analyzed, the top 81 by descending new-GSL translation completion proportion. Figures for the remaining languages are available in the [output/translations](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations) directory.
 
 ![A 9-row by 9-column panel plot of bar graphs where each panel is a language.](https://github.com/ghrgriner/newgsl-to-enwk/blob/main/output/translations/tr_comp_by_freq_cat_1.png)
 
@@ -83,7 +83,7 @@ Q1 = new-GSL frequency quintile 1 (most frequent), Q2 = new-GSL frequency quinti
 
 ### Translation completion by language (any completed on matching part of speech) in New General Services List (n=2499) and translation completion by language (all matching or partially-matching senses completed) from Deutsch im Blick core vocabulary (n=2204)
 
-The table is ordered by descending new-GSL completion rate.
+The table is ordered by descending new-GSL completion proportion.
 
 <!-- from output/intermediate/tr_stats_combined_md.txt -->
 | Code | Language | new-GSL Num (%) [a] | Q1 | Q2 | Q3 | Q4 | Q5 | DiB Num (%) [a] |
