@@ -34,6 +34,9 @@ For the analyzed languages in a translation table entry, we considered a transla
 
 For English-language entries in Wikipedia, we report the number of translations by language, the total number of translations summed across all languages, the number of translation table entries with at least one translation, and the number of pages with at least one translation.
 
+When calculating translation completion proportion for the new-GSL and _Deutsch im Blick_, we exclude from the denominator list items that do not have translation table entries and are likely not eligible for Wiktionary pages or translations due to their meaning being 'sum of parts'. We also exclude from the denominator list items where we have assigned a matching page, part of speech, and/or sense, but the match no longer exists. (This can occur if we run the translation completion analysis on translations extracted from a new
+monthly dump file without reassigning the match. This is something we might due in the future as reassigning the match each month seems like overkill.)
+
 For the new-GSL, we report for each language the number of list entries where at least one matching  translation table entry has a translation, where the matching is by part of speech. We report the number and percentage overall and then stratified by frequency quintile.
 
 For _Deutsch im Blick_, we report for each language the number of list entries where all matching or partially matching translation table entries have a translation, where the matching is by sense. We report the number and percentage overall. Frequency information was not provided with the list, so we do not stratify by frequency quintile.
