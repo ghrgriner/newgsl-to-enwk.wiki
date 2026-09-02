@@ -8,11 +8,13 @@ we provide documentation here.
 | :----------             | :------   | :--------   |
 | deck | [newgsl_deck.txt](#decknewgsl_decktxt) | Words from the New General Serivces List (new-GSL) (Brezina and Gablasova, 2013)  and modifications made for this analysis. Words are often separate different entries in the new-GSL for different word classes. For cases where multiple new-GSL word classes are on a single entry, we split the entry into multiple rows. |
 | intermediate | [en_long_trans.txt](#intermediateen_long_transtxt) | Translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'long' format for all languages. |
+| intermediate | [en_long_pages.txt](#intermediateen_long_pagestxt) | This is the page, revision, and timestamp for all Wiktionary pages with English-language entries. |
 | intermediate | [en_sel_wide_trans.txt](#intermediateen_sel_wide_transtxt) | Translation table entries for all Wiktionary pages with English-language entries. Translations are provided in a 'wide' format for selected languages. |
 | intermediate | [tr_avail_by_note_newgsl.txt](#translationstr_avail_by_note_newgsltxt) | One record per note per translation table entry with Y/N indicator for each language whether a translation is available | 
 | intermediate | [tr_lang_sense_newgsl.txt](#intermediatetr_lang_sense_newgsltxt) | The same records and fields as `tr_avail_by_note_newgsl.txt` but also with translation, the line containing the `transtop` template, and a count of the number of languages with a translation. | 
 | translations | [tr_stats_newgsl.txt](#translationstr_stats_newgsltxt) | One record per language with percentage of translations completed (limited to core vocabulary) |
 | translations | [count_trans_all_langs.txt](#translationscount_trans_all_langstxt) | Number of entries with translation completed and not completed for the languages listed in translation table entries. |
+| translations | [tr_revisions.txt](#translationstr_revisionstxt) | Revision ids of pages with translation records where `has_trans == 'Y'` |
 
 # deck/newgsl_deck.txt
 
@@ -92,6 +94,9 @@ This contains the translations extracted in 'long' format. That is, each languag
 * **has_trans**: A Y/N indicator whether the translation is available. 'Y' is used when `trans` is not empty and does not contain 't-needed'.
 
 * **trans**: The translation, if available. This is all the text that is to the right of the colon after the [LANGUAGE NAME] in the heading. This may be blank. For example, some first-level headings never have translations, they serve only to organize the second-level headings.
+
+# intermediate/en_long_pages.txt
+This is the page, revision, and timestamp for all pages with English-language entries in the dump file. The fields are `page`, `revision`, and `timestamp`.
 
 # intermediate/en_sel_wide_trans.txt
 
@@ -215,3 +220,10 @@ the `lang_name1` and `lang_name2` values did not look like language names. The f
                     its child languages (languages indented below it). For non top-level records, this
                     is blank. The `icho` piece in the name is short for 'include children (once)'
                     since we add at most 1 per entry even if multiple children have translations.
+
+# translations/tr_revisions.txt
+
+This has a single column, `revision`. The table contains the revision ids for all translations
+where the translation was present. That is, for `en_long_trans.txt` records where `has_trans == 'Y'`,
+this is the `revision` from `intermediate/en_long_pages.txt` for the page. This might be useful
+for users who want to (attempt to) recreate an analysis using a later dump or export file.
