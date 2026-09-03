@@ -213,8 +213,8 @@ the `lang_name1` and `lang_name2` values did not look like language names. The f
 
 * **n_tte_wo_tr** - Counts records where `has_trans == 'N'`. We include this in the table
                     as it's a useful proxy for which language names are often used
-                    to organize subheadings, since we think it's uncommon otherwise for
-                    the translation to otherwise be blank, and we suspect `{{t-needed}}` template use
+                    to organize subheadings, since we think it's otherwise uncommon for
+                    the translation to be blank, and we suspect `{{t-needed}}` template use
                     is rare. Note that this only counts the times the
                     language appears in a translation table entry without a translation.
                     There will be many more times the language doesn't appear in the translation
