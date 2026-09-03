@@ -13,7 +13,8 @@ we provide documentation here.
 | intermediate | [tr_avail_by_note_newgsl.txt](#translationstr_avail_by_note_newgsltxt) | One record per note per translation table entry with Y/N indicator for each language whether a translation is available | 
 | intermediate | [tr_lang_sense_newgsl.txt](#intermediatetr_lang_sense_newgsltxt) | The same records and fields as `tr_avail_by_note_newgsl.txt` but also with translation, the line containing the `transtop` template, and a count of the number of languages with a translation. | 
 | translations | [tr_stats_newgsl.txt](#translationstr_stats_newgsltxt) | One record per language with percentage of translations completed (limited to core vocabulary) |
-| translations | [count_trans_all_langs.txt](#translationscount_trans_all_langstxt) | Number of entries with translation completed and not completed for the languages listed in translation table entries. |
+| translations | [count_en_tr_all_langs.txt](#translationscount_en_tr_all_langstxt) | Number of entries with translation completed and not completed for the languages listed in translation table entries. Table is grouped by `lang_name1` - `lang_name3`. |
+| intermediate | [count_en_tr_sel_langs.txt](#intermediatecount_en_tr_sel_langstxt) | Number of entries with translation completed and not completed for selected languages. Table is grouped by `lang_code` (or equivalently, `lang_desc`). |
 | translations | [tr_revisions.txt](#translationstr_revisionstxt) | Revision ids of pages with translation records where `has_trans == 'Y'` |
 
 # deck/newgsl_deck.txt
@@ -182,7 +183,7 @@ This has one row per language. It summarizes `has_trans` for records in `interme
 
 * **pct100**: num * 100 / denom, with no rounding
 
-# translations/count_trans_all_langs.txt
+# translations/count_en_tr_all_langs.txt
 
 This table reports the number of entries with translation completed and not completed 
 for the languages listed in translation table entries.
@@ -202,6 +203,10 @@ the `lang_name1` and `lang_name2` values did not look like language names. The f
 
 * **lang_name3** - `en_long_trans.lang_name_b3` with '*:: ' removed
 
+* **lang_code** - from `lang_names_to_code.txt` for the given `lang_name1` - `lang_name3`
+
+* **lang_desc** - from `lang_names_to_code.txt` for the given `lang_name1` - `lang_name3`
+
 * **n_page_w_tr** - Counts pages where `has_trans == 'Y'` for at least one translation table entry
 
 * **n_tte_w_tr** - Counts records where `has_trans == 'Y'`
@@ -220,6 +225,13 @@ the `lang_name1` and `lang_name2` values did not look like language names. The f
                     its child languages (languages indented below it). For non top-level records, this
                     is blank. The `icho` piece in the name is short for 'include children (once)'
                     since we add at most 1 per entry even if multiple children have translations.
+
+# intermediate/count_en_tr_sel_langs.txt
+
+This is the same data as in `count_en_tr_all_langs.txt`, except the aggregation is by `lang_code`
+(or equivalently, `lang_desc`). Therefore, `lang_name1` - `lang_name3` are not in the output file.
+The variable `n_tte_icho_w_tr` is also omitted from the output file. We have not thought about whether
+it makes sense for this level of aggregation.
 
 # translations/tr_revisions.txt
 
